@@ -1,2 +1,9 @@
 .wrangler
 .DS_Store
+
+# raw source files and notes; only public/ is the site
+/*
+!/public/
+!/wrangler.jsonc
+!/.gitignore
+!/.wranglerignore
