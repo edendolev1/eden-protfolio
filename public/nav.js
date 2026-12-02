@@ -1,9 +1,9 @@
 /* Museum index: a side rail on desktop, a slide-in drawer on mobile.
    Every room (the works, About, Contact) lives in index.html; the rail asks it to
    open one through window.__openWork(key).
-   Usage: <script src="nav.js" data-page="index" data-wide="1180"></script>
-   data-wide: viewport width below which the desktop rail collapses to numbers + dots
-   (names slide out on hover).
+   Usage: <script src="nav.js" data-page="index"></script>
+   The names always show; on narrower desktop windows index.html gives its
+   content more left room instead (see .detail-panel in its 1179px media query).
    Keep WORKS in the same order and colours as DATA in index.html. */
 (function () {
   var WORKS = [
@@ -20,7 +20,6 @@
 
   var me = document.currentScript;
   var page = (me && me.getAttribute("data-page")) || "index";
-  var wide = +((me && me.getAttribute("data-wide")) || 1180);
 
   function slug(name) { return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
@@ -72,10 +71,6 @@
     "  .mn-head { margin:0 0 12px 1px; }",
     "  .mn-row { transform:translateX(-14px); }",
     "  .mn-link { height:29px; font-size:13px; }",
-    "  .mn-tight .mn-name { max-width:0; opacity:0; transition:max-width .5s cubic-bezier(.16,1,.3,1), opacity .3s ease; transition-delay:calc(var(--k) * 30ms); }",
-    "  .mn-tight:hover .mn-name, .mn-tight:focus-within .mn-name { max-width:240px; opacity:1; }",
-    "  .mn-tight .mn-home { display:inline-block; max-width:0; opacity:0; overflow:hidden; white-space:nowrap; transition:max-width .5s cubic-bezier(.16,1,.3,1), opacity .3s ease; }",
-    "  .mn-tight:hover .mn-home, .mn-tight:focus-within .mn-home { max-width:160px; opacity:1; }",
     "}",
 
     "@media (max-width:720px) {",
@@ -218,7 +213,6 @@
 
   function layout() {
     if (!nav) return;
-    nav.classList.toggle("mn-tight", window.innerWidth < wide);
     place();
   }
 

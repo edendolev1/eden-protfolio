@@ -4,8 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eden Dolev</title>
+<meta name="description" content="Eden Dolev (עדן דולב) — lighting designer, technical director and artist based in Jerusalem. עדן דולב — מעצב תאורה ואמן, ירושלים.">
+<link rel="canonical" href="https://edendolev.com/">
+<meta property="og:title" content="Eden Dolev | עדן דולב">
+<meta property="og:description" content="Lighting designer, technical director and artist based in Jerusalem.">
+<meta property="og:url" content="https://edendolev.com/">
+<meta property="og:type" content="profile">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eden Dolev",
+  "alternateName": ["עדן דולב", "Eden Dolev"],
+  "url": "https://edendolev.com/",
+  "jobTitle": "Lighting Designer",
+  "address": {"@type": "PostalAddress", "addressLocality": "Jerusalem"},
+  "sameAs": [
+    "https://www.instagram.com/_edendolev/",
+    "https://www.linkedin.com/in/eden-dolev-4805491b7/",
+    "https://www.youtube.com/@EDENDOLEV007",
+    "https://www.facebook.com/eden.dolev2",
+    "https://github.com/edendolev1"
+  ]
+}
+</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script src="./nav.js" data-page="index" data-wide="1180"></script>
+<script src="./nav.js" data-page="index"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -41,6 +65,13 @@
 <meta name="ext-resource-dependency" content="images/lightdesigns-tension2.jpg">
 <meta name="ext-resource-dependency" content="images/lightdesigns-tension3.jpg">
 <meta name="ext-resource-dependency" content="images/lightdesigns-tension4.jpg">
+<meta name="ext-resource-dependency" content="images/lightdesigns-maayan1.jpg">
+<meta name="ext-resource-dependency" content="images/lightdesigns-maayan3.jpg">
+<meta name="ext-resource-dependency" content="images/lightdesigns-maayan4.jpg">
+<meta name="ext-resource-dependency" content="images/lightdesigns-anat1.jpg">
+<meta name="ext-resource-dependency" content="images/lightdesigns-anat2.jpg">
+<meta name="ext-resource-dependency" content="images/lightdesigns-anat3.jpg">
+<meta name="ext-resource-dependency" content="images/lightdesigns-anat4.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -76,6 +107,11 @@
     .work-item { animation:none !important; }
   }
 
+  /* the side menu (nav.js) always shows its names; on narrower desktop windows
+     move the open work / About / Contact right so it clears the menu */
+  @media (min-width: 721px) and (max-width: 1179px) {
+    .detail-panel { padding-left:190px !important; }
+  }
   @media (max-width: 720px) {
     /* the roaming light (spotRef) and the white text it reveals (#spot-layer) */
     .spot-cursor {
@@ -249,20 +285,10 @@
           </sc-if>
 
           <sc-if value="{{ hasPhotos }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex; flex-direction:column; gap:44px; margin-top:44px; max-width:900px;">
-              <sc-for list="{{ showGroups }}" as="g" hint-placeholder-count="2">
-                <div>
-                  <div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; margin-bottom:12px;">
-                    <div style="font-size:15px; font-weight:600; letter-spacing:-0.01em;">{{ g.show }}</div>
-                    <div style="font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:#8a8a86;">{{ g.credit }}</div>
-                  </div>
-                  <div class="photo-grid" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px;">
-                    <sc-for list="{{ g.items }}" as="ph" hint-placeholder-count="3">
-                      <div role="button" tabindex="0" onClick="{{ ph.open }}" aria-label="{{ ph.caption }}" style="position:relative; aspect-ratio:4/3; overflow:hidden; background:#f4f4f2; cursor:zoom-in;">
-                        <img src="{{ ph.image }}" alt="{{ ph.caption }}" loading="lazy" style="display:block; width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.16,1,.3,1);" style-hover="transform:scale(1.04);">
-                      </div>
-                    </sc-for>
-                  </div>
+            <div class="photo-grid" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin-top:44px; max-width:900px;">
+              <sc-for list="{{ photoTiles }}" as="ph" hint-placeholder-count="6">
+                <div role="button" tabindex="0" onClick="{{ ph.open }}" aria-label="{{ ph.caption }}" style="position:relative; aspect-ratio:4/3; overflow:hidden; background:#f4f4f2; cursor:zoom-in;">
+                  <img src="{{ ph.image }}" alt="{{ ph.caption }}" loading="lazy" style="display:block; width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.16,1,.3,1);" style-hover="transform:scale(1.04);">
                 </div>
               </sc-for>
             </div>
@@ -593,17 +619,24 @@ const DATA = [
     year: "2015—Present", role: "Programmer, technician & designer", collab: "",
     media: [],
     photos: [
-      { image: "images/lightdesigns-nonna2.jpg", show: "Nonna", caption: "Nonna — Sara Siegel. Photo: Amit Mann" },
-      { image: "images/lightdesigns-nonna1.jpg", show: "Nonna", caption: "Nonna — Sara Siegel. Photo: Amit Mann" },
-      { image: "images/lightdesigns-nonna3.jpg", show: "Nonna", caption: "Nonna — Sara Siegel. Photo: Amit Mann" },
-      { image: "images/lightdesigns-home1.jpg", show: "Home Shit Home", caption: "Home Shit Home — Achinoam Mendelson. Photo: Yelena Kvetny" },
-      { image: "images/lightdesigns-home2.jpg", show: "Home Shit Home", caption: "Home Shit Home — Achinoam Mendelson. Photo: Yelena Kvetny" },
+      { image: "images/lightdesigns-anat3.jpg", show: "The Grief Show", caption: "The Grief Show — dir. Anat Dreamer, The Israeli Comedy Festival. Photo: Yair Meyuhas" },
+      { image: "images/lightdesigns-anat2.jpg", show: "The Grief Show", caption: "The Grief Show — dir. Anat Dreamer, The Israeli Comedy Festival. Photo: Yair Meyuhas" },
+      { image: "images/lightdesigns-anat1.jpg", show: "The Grief Show", caption: "The Grief Show — dir. Anat Dreamer, The Israeli Comedy Festival. Photo: Yair Meyuhas" },
+      { image: "images/lightdesigns-anat4.jpg", show: "The Grief Show", caption: "The Grief Show — dir. Anat Dreamer, The Israeli Comedy Festival. Photo: Yair Meyuhas" },
       { image: "images/lightdesigns-tension1.jpg", show: "Tension", caption: "Tension — Yael Weiss. Photo: Tal Galon" },
       { image: "images/lightdesigns-tension2.jpg", show: "Tension", caption: "Tension — Yael Weiss. Photo: Tal Galon" },
       { image: "images/lightdesigns-tension3.jpg", show: "Tension", caption: "Tension — Yael Weiss. Photo: Tal Galon" },
       { image: "images/lightdesigns-tension4.jpg", show: "Tension", caption: "Tension — Yael Weiss. Photo: Tal Galon" },
+      { image: "images/lightdesigns-nonna2.jpg", show: "Nonna", caption: "Nonna — Sara Siegel. Photo: Amit Mann" },
+      { image: "images/lightdesigns-nonna1.jpg", show: "Nonna", caption: "Nonna — Sara Siegel. Photo: Amit Mann" },
+      { image: "images/lightdesigns-nonna3.jpg", show: "Nonna", caption: "Nonna — Sara Siegel. Photo: Amit Mann" },
       { image: "images/lightdesigns-zik1.jpg", show: "As the Sun Sets in Our Region", caption: "As the Sun Sets in Our Region — Zik. Photo: Yelena Kvetny" },
-      { image: "images/lightdesigns-zik2.jpg", show: "As the Sun Sets in Our Region", caption: "As the Sun Sets in Our Region — Zik. Photo: Yelena Kvetny" }
+      { image: "images/lightdesigns-zik2.jpg", show: "As the Sun Sets in Our Region", caption: "As the Sun Sets in Our Region — Zik. Photo: Yelena Kvetny" },
+      { image: "images/lightdesigns-home1.jpg", show: "Home Shit Home", caption: "Home Shit Home — Achinoam Mendelson. Photo: Yelena Kvetny" },
+      { image: "images/lightdesigns-home2.jpg", show: "Home Shit Home", caption: "Home Shit Home — Achinoam Mendelson. Photo: Yelena Kvetny" },
+      { image: "images/lightdesigns-maayan1.jpg", show: "Water and the Whale", caption: "Water and the Whale — Maayan Labinger, Performance Gathering 2026. Photo: Hadar Amitay" },
+      { image: "images/lightdesigns-maayan3.jpg", show: "Water and the Whale", caption: "Water and the Whale — Maayan Labinger, Performance Gathering 2026. Photo: Hadar Amitay" },
+      { image: "images/lightdesigns-maayan4.jpg", show: "Water and the Whale", caption: "Water and the Whale — Maayan Labinger, Performance Gathering 2026. Photo: Hadar Amitay" }
     ],
     credits: [],
     links: [] },
@@ -996,20 +1029,6 @@ class Component extends DCLogic {
     return "top:" + s.cy + "px; left:" + s.cx + "px; width:" + s.n + "px; height:" + s.n + "px; margin:" + (-s.n / 2) + "px 0 0 " + (-s.n / 2) + "px; background:" + bg + ";";
   }
 
-  // Photos grouped by show, in the order they first appear; credit = caption after the show name.
-  showGroups(photos) {
-    const groups = [];
-    photos.forEach((ph, k) => {
-      let g = groups.find(x => x.show === ph.show);
-      if (!g) {
-        g = { show: ph.show, credit: ph.caption.split(" — ").slice(1).join(" — "), items: [] };
-        groups.push(g);
-      }
-      g.items.push({ image: ph.image, caption: ph.caption, open: () => this.showPhoto(k) });
-    });
-    return groups;
-  }
-
   renderVals() {
     const i = this.state.sel;
     const photos = i === null ? [] : (DATA[i].photos || []);
@@ -1049,7 +1068,7 @@ class Component extends DCLogic {
       credits: i === null ? [] : (DATA[i].credits || []),
       media: i === null ? [] : (DATA[i].media || []),
       hasPhotos: photos.length > 0,
-      showGroups: this.showGroups(photos),
+      photoTiles: photos.map((ph, k) => ({ image: ph.image, caption: ph.caption, open: () => this.showPhoto(k) })),
       hasLightbox: this.state.photo !== null && photos.length > 0,
       photo: this.state.photo !== null && photos[this.state.photo] ? photos[this.state.photo] : {},
       photoPos: (this.state.photo || 0) + 1,
